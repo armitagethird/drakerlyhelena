@@ -90,7 +90,7 @@ function initHeroStagger() {
     gsap.to('.gs-hero-card', { y: -10, duration: 3, ease: 'sine.inOut', repeat: -1, yoyo: true, delay: 1.8 });
 }
 
-document.addEventListener("DOMContentLoaded", (event) => {
+document.addEventListener("DOMContentLoaded", () => {
     wireAnalytics();
     wireModalFocusTrap();
 
