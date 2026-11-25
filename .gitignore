@@ -5,6 +5,9 @@ Thumbs.db
 # Audit / testing artifacts (regenerable via scripts/mobile-audit.js)
 audit-screenshots/
 
+# Claude Code (local)
+.claude/
+
 # Editors
 .vscode/
 .idea/
