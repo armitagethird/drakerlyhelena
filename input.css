@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* O Tailwind varre o repositorio inteiro: sem isto, docs/ e CHANGELOG.md geram classes que nenhuma pagina usa. */
+@source not "./docs";
+@source not "./CHANGELOG.md";
+
 html {
     scroll-padding-top: 88px;
 }
