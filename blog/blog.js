@@ -10,6 +10,7 @@
     var rotuloLink = navigator.share ? 'Compartilhar' : 'Copiar link';
     document.querySelectorAll('[data-copiar-link]').forEach(function (b) {
         var label = b.querySelector('span');
+        if (!label) return;
         label.textContent = rotuloLink;
         b.addEventListener('click', function () {
             var done = function () { label.textContent = 'Link copiado'; setTimeout(function () { label.textContent = rotuloLink; }, 2000); };

@@ -8,6 +8,7 @@
         var checks = bloco.querySelectorAll('input[type="checkbox"]');
         var link = bloco.querySelector('[data-checklist-whatsapp]');
         var status = bloco.querySelector('[data-checklist-status]');
+        if (!link || !status) return;
         var instrucao = status.textContent;
         var abertura = bloco.getAttribute('data-checklist');
         var fecho = ' Gostaria de agendar uma avaliação com a Dra. Kerly Helena.';
