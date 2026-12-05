@@ -26,15 +26,13 @@
       gtag('js', new Date());
       gtag('config', 'G-GSWCEYS7QB', { anonymize_ip: true });
     </script>
-    <!-- Desativado: substituir CLARITY_TAG_ID / META_PIXEL_ID pelos IDs reais e descomentar -->
+    <!-- O CLARITY NAO MORA MAIS AQUI: ele subiu para o main.js, onde o ID fica num lugar so
+         e vale para as 18 paginas de uma vez (CLARITY_ID, no topo do arquivo). Nao espere
+         achar o snippet dele aqui — saiu daqui de proposito, para nao instalar duas vezes.
+         O que resta e o Meta Pixel, desativado: trocar META_PIXEL_ID pelo ID real e
+         descomentar. So vale a pena se houver campanha no Instagram ou Facebook; sem
+         campanha, ele so aumenta a superficie de LGPD. -->
     <!--
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "CLARITY_TAG_ID");
-    </script>
     <script>
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -103,7 +101,7 @@
       "url": "https://drakerlyhelena.com.br/",
       "image": "https://drakerlyhelena.com.br/assets/_DSC2884.webp",
       "description": "Médica ginecologista com abordagem em medicina integrativa e ortomolecular em São Luís - MA. Foco em menopausa, equilíbrio hormonal e saúde feminina integrativa.",
-      "medicalSpecialty": ["Gynecologic", "Obstetric"],
+      "medicalSpecialty": "Gynecologic",
       "availableService": [
         { "@type": "MedicalTherapy", "name": "Consulta Ginecológica Integrativa" },
         { "@type": "MedicalTherapy", "name": "Tratamento de Menopausa e Climatério" },
@@ -190,7 +188,7 @@
     <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js" defer></script>
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=20261125">
+    <link rel="stylesheet" href="styles.css?v=20261203">
 
     <!-- Tailwind CSS (compiled) -->
     <link rel="stylesheet" href="output.css?v=20261125">
@@ -595,8 +593,8 @@
                     </div>
                     <dl class="creds-grid">
                         <div class="cred-item">
-                            <dt class="cred-label">Ginecologia e Obstetrícia</dt>
-                            <dd class="cred-value">Médica ginecologista e obstetra — CRM/MA 3130 · RQE 5232</dd>
+                            <dt class="cred-label">Especialidade registrada</dt>
+                            <dd class="cred-value">Médica ginecologista — título de especialista em Ginecologia e Obstetrícia · CRM/MA 3130 · RQE 5232</dd>
                         </div>
                         <div class="cred-item">
                             <dt class="cred-label">Medicina Integrativa</dt>
@@ -899,13 +897,47 @@
                         <a href="/yoga/"
                             class="inline-flex items-center gap-2 text-blush-600 font-medium tracking-wide border-b border-blush-300 hover:border-blush-500 pb-1 transition-colors">
                             <i data-feather="sun" class="w-4 h-4"></i>
-                            <span>Conheça também os encontros de Yoga para a Vitalidade Feminina</span>
+                            <span>Conheça também os encontros de Yoga Sivananda, hoje com lista de espera</span>
                             <i data-feather="arrow-right" class="w-4 h-4"></i>
                         </a>
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- Yoga Nidra — a sala escura. Bloco puramente ADITIVO: nenhuma seção existente foi
+             tocada. Para remover, apague daqui até o fim de .nidra-sobe, mais o bloco
+             "YOGA NIDRA" no fim do styles.css. A cor desce de nude-200 (a cor do #integrative,
+             logo acima) até o charcoal e volta a nude-200, que é exatamente a cor com que a onda
+             divisória no topo do #clinic está pintada — por isso o #clinic não muda. -->
+        <div class="nidra-desce" aria-hidden="true"></div>
+        <section id="yoga-nidra" class="nidra" aria-labelledby="nidra-titulo">
+            <div class="container mx-auto px-6 max-w-6xl nidra__grade">
+                <div class="nidra__txt gs-reveal">
+                    <span class="nidra__rotulo">Prática de relaxamento</span>
+                    <h2 id="nidra-titulo" class="nidra__t2">O que é yoga nidra</h2>
+                    <p class="nidra__frase">Yoga nidra é um relaxamento guiado.</p>
+                    <p class="nidra__frase">Em uma posição confortável, você acompanha a voz de quem
+                        conduz, que leva a atenção pelo corpo e pela respiração.</p>
+                    <p class="nidra__frase">Não exige experiência nem flexibilidade.</p>
+                    <a href="/yoga/#respiracao" class="nidra__link">
+                        <span>Três minutos de respiração guiada</span>
+                        <i data-feather="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <figure class="nidra__janela gs-reveal">
+                    <div class="nidra__quadro">
+                        <img src="assets/IMG_5151-960.webp"
+                            srcset="assets/IMG_5151-640.webp 640w, assets/IMG_5151-960.webp 960w, assets/IMG_5151.webp 1280w"
+                            sizes="(min-width: 400px) 352px, calc(100vw - 3rem)"
+                            alt="Dra. Kerly Helena em postura de meditação diante da vista de São Luís – MA"
+                            width="1280" height="1920" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption class="nidra__leg"><strong>Dra. Kerly Helena</strong>Em meditação sentada</figcaption>
+                </figure>
+            </div>
+        </section>
+        <div class="nidra-sobe" aria-hidden="true"></div>
 
         <!-- Clinic Space Section -->
         <section id="clinic" class="py-20 md:py-24 bg-blush-100 relative overflow-hidden">
@@ -1729,7 +1761,7 @@
 
     <!-- Custom JS -->
     <script src="glass.js?v=20261125" defer></script>
-    <script src="main.js?v=20261125" defer></script>
+    <script src="main.js?v=20261203" defer></script>
 </body>
 
 </html>

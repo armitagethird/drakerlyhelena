@@ -911,3 +911,137 @@ html[data-fonte="maior"] { font-size: 125%; --fonte-escala: 1.25; }
     #mobile-menu.is-open nav > * { transition: none; }
     #mobile-menu-btn.is-open .menu-bar { will-change: auto; }
 }
+
+/* ============================================================================
+   YOGA NIDRA — a sala escura.  Bloco ADITIVO: nenhuma regra acima e tocada.
+   Mora entre #integrative e #clinic e e removivel apagando este bloco mais o
+   trecho correspondente do index.html. Nenhuma classe daqui e usada em
+   outro lugar do site.
+
+   A COR NAO E NOVA. O fundo e --color-charcoal (#4a3b40), que ja e a cor em
+   que o site escreve o texto; o rotulo e --color-blush-300 e o titulo e
+   --color-blush-100, os dois ja na paleta. A secao inverte a pagina, nao
+   acrescenta um sistema de cor.
+
+   O FADE. Duas faixas de degrade levam de --color-nude-200 (a cor do
+   #integrative, logo acima) ate o charcoal e de volta a --color-nude-200 —
+   que e exatamente a cor com que a onda divisoria no topo do #clinic esta
+   pintada (fill-nude-200). Por isso a onda continua certa e o #clinic nao
+   precisa de uma linha de mudanca.
+   As 11 paradas foram interpoladas em Oklab passando por #A2878F, e nao de
+   ponta a ponta: a reta Oklab entre nude-200 e charcoal passa pelo cinza
+   neutro (#9E9296 no meio) e o fade perdia o blush, que e a identidade do
+   site. Arqueado pelo malva, o meio fica #A2878F. Paradas explicitas em vez
+   de `in oklab` de proposito: `in oklab` nao existe em Safari < 15.4 e la o
+   degrade cairia para a interpolacao sRGB, que e justamente a que banda.
+   ========================================================================= */
+.nidra-desce,
+.nidra-sobe { height: 12svh; min-height: 4.5rem; }
+.nidra-sobe { height: 10svh; min-height: 4rem; }
+
+.nidra-desce {
+    background: linear-gradient(#FBF5F7 0%, #E9DEE1 10%, #D7C8CC 20%, #C5B2B7 30%, #B39CA3 40%,
+        #A2878F 50%, #8F777E 60%, #7D676E 70%, #6C585E 80%, #5B494F 90%, #4A3B40 100%);
+}
+.nidra-sobe {
+    background: linear-gradient(#4A3B40 0%, #5B494F 10%, #6C585E 20%, #7D676E 30%, #8F777E 40%,
+        #A2878F 50%, #B39CA3 60%, #C5B2B7 70%, #D7C8CC 80%, #E9DEE1 90%, #FBF5F7 100%);
+}
+
+.nidra {
+    background-color: var(--color-charcoal, #4a3b40);
+    color: var(--color-sand-200, #f5efef);
+    padding-block: clamp(2.5rem, 6svh, 4rem);
+    /* a navbar e fixa com ~69px de altura; sem isto um link para #yoga-nidra
+       esconde o rotulo atras dela */
+    scroll-margin-top: 6rem;
+}
+
+.nidra__grade { display: grid; gap: clamp(2.5rem, 7svh, 4rem); }
+
+.nidra__rotulo {
+    display: block;
+    font-family: "Lato", sans-serif;
+    font-size: .875rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--color-blush-300, #e0aebe);
+}
+
+.nidra__t2 {
+    margin: 1rem 0 0;
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 5.5vw, 3rem);
+    line-height: 1.12;
+    text-wrap: balance;
+    color: var(--color-blush-100, #f9eaef);
+}
+
+.nidra__frase {
+    max-width: 22em;
+    margin: clamp(1.75rem, 5svh, 2.75rem) 0 0;
+    font-family: "Playfair Display", serif;
+    font-weight: 400;
+    font-size: clamp(1.15rem, 3.2vw, 1.4rem);
+    line-height: 1.38;
+    text-wrap: pretty;
+    color: var(--color-sand-200, #f5efef);
+}
+
+/* o link vai para /yoga/#respiracao e nao para /yoga/: a secao logo acima ja
+   manda para /yoga/, e repetir o mesmo destino duas vezes em duas telas e
+   gastar o unico gesto que a leitora tem. Ali embaixo ela PRATICA tres
+   minutos, que e a continuacao natural de ter lido o que a pratica e. */
+.nidra__link {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: clamp(2rem, 5svh, 2.75rem);
+    font-family: "Lato", sans-serif;
+    font-weight: 500;
+    letter-spacing: .025em;
+    color: var(--color-blush-200, #f0d1dc);
+    transition: color .2s ease;
+}
+/* a sublinha mora no span e nao na caixa: se o rotulo quebrar em duas linhas,
+   ela acompanha o texto em vez de virar uma regua da largura da coluna */
+.nidra__link span { padding-bottom: .25rem; border-bottom: 1px solid rgb(224 174 190 / .45); transition: border-color .2s ease; }
+.nidra__link:hover, .nidra__link:focus-visible { color: var(--color-blush-100, #f9eaef); }
+.nidra__link:hover span, .nidra__link:focus-visible span { border-bottom-color: var(--color-blush-300, #e0aebe); }
+
+.nidra__janela { margin: 0; width: min(100%, 22rem); }
+.nidra__quadro {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 2rem;
+    /* enquanto a foto nao chega, o buraco e escuro e nao um retangulo claro
+       piscando no meio da sala */
+    background: #3F3237;
+}
+.nidra__quadro img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
+
+.nidra__leg {
+    margin-top: 1rem;
+    font-family: "Lato", sans-serif;
+    font-size: .75rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: rgb(245 239 239 / .75);
+}
+.nidra__leg strong {
+    display: block;
+    margin-bottom: .25rem;
+    font-family: "Playfair Display", serif;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--color-blush-100, #f9eaef);
+}
+
+@media (min-width: 1024px) {
+    .nidra__grade { grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 5rem; align-items: center; }
+}

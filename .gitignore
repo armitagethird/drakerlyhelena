@@ -14,3 +14,7 @@ audit-screenshots/
 
 # Logs
 *.log
+
+# Notas internas de sessao (nao vao para o deploy)
+docs/RETOMAR-*.md
+docs/pendencias-manuais-*.md

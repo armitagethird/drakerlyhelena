@@ -1,6 +1,17 @@
 // --- Analytics helper ---------------------------------------------------
 // Fires events to GA4 (gtag) and Microsoft Clarity if loaded.
 // No-ops if neither is configured. Keeps tracking decoupled from features.
+
+// SO ESTES PARAMS VIRAM ETIQUETA DE SESSAO NO CLARITY. Ficam de fora, de proposito:
+// 'phase' (fase da vida escolhida no quiz: menopausa, pos_parto, tentando engravidar),
+// 'desire' (a queixa clicada na home) e 'preset' (por qual porta o quiz foi aberto).
+// Os tres identificam condicao de saude — dado pessoal sensivel pela LGPD (art. 5o, II) — e a
+// /privacy/ promete que o questionario e os checklists nao entram na gravacao de tela.
+// Mascarar o DOM nao bastaria: clarity('set', ...) e etiqueta de SESSAO, nao elemento de
+// pagina, e nenhum data-clarity-mask a alcanca. No GA4, que nao grava tela, os tres
+// continuam chegando inteiros.
+const CLARITY_PARAMS_OK = ['page_path', 'percent', 'source'];
+
 window.trackEvent = function (name, params) {
     params = params || {};
     try {
@@ -9,8 +20,8 @@ window.trackEvent = function (name, params) {
         }
         if (typeof window.clarity === 'function') {
             window.clarity('event', name);
-            Object.entries(params).forEach(function (kv) {
-                window.clarity('set', kv[0], String(kv[1]));
+            CLARITY_PARAMS_OK.forEach(function (k) {
+                if (k in params) window.clarity('set', k, String(params[k]));
             });
         }
         if (typeof window.fbq === 'function') {
@@ -25,6 +36,77 @@ window.trackEvent = function (name, params) {
         }
     } catch (e) { /* analytics never breaks the page */ }
 };
+
+// --- Microsoft Clarity ---------------------------------------------------
+// Mapas de calor, gravacao de sessao e deteccao de clique morto / clique raivoso.
+// O ID mora SO AQUI. O main.js e carregado pelas mesmas 18 paginas que ja tem o GA4,
+// entao nao existe snippet repetido em cada HTML — mexer em um lugar liga e desliga o
+// site inteiro. Vazio = nao carrega nada e a pagina segue identica; o trackEvent acima
+// ja trata a ausencia do clarity, e os 10 eventos proprios passam a chegar la sozinhos.
+const CLARITY_ID = 'znl6ylmfc1';   // projeto "Dra. Kerly Helena" no painel do Clarity
+
+// AS AREAS DE SAUDE SAO MASCARADAS ANTES DE O CLARITY SUBIR, e a ordem e o ponto:
+// clarityMascararSensivel() roda DENTRO de clarityCarregar, antes de o script ser inserido,
+// e a carga acontece depois do load — o DOM esta pronto e os atributos existem antes do
+// primeiro instantaneo. Mascarar depois seria uma corrida.
+// O que entra na lista, e por que — tudo isto e dado pessoal SENSIVEL (LGPD art. 5o, II)
+// e nao pode ir para uma gravacao de tela:
+//   #symptom-modal      o quiz: mostra o nome dela e um texto sobre os sintomas
+//   [data-checklist]    os checklists de sintomas do blog e de /checklist/
+//   .sinal-check        os sinais de menopausa marcados em /menopausa/
+//   .levar-check        a lista de /convenio-apcef/
+//   input[type=date]    em /menopausa/, a data da ultima menstruacao
+// Mascara-se o LABEL que envolve a caixa, e nao a caixa: o que identifica o sintoma e o
+// texto ao lado dela.
+const CLARITY_SENSIVEL = '#symptom-modal, [data-checklist], input[type="date"], .sinal-check, .levar-check';
+
+function clarityMascararSensivel() {
+    document.querySelectorAll(CLARITY_SENSIVEL).forEach(function (el) {
+        var alvo = el.closest('[data-checklist]') || el.closest('label') || el;
+        alvo.setAttribute('data-clarity-mask', 'true');
+    });
+}
+
+function clarityCarregar(id) {
+    if (!id) return;
+    clarityMascararSensivel();
+    (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', id);
+
+    // PUBLICIDADE NEGADA, MEDICAO PERMITIDA.
+    // Medindo a rede numa carga real, o Clarity sincroniza um identificador com o c.bing.com:
+    // o cookie MUID, que a propria documentacao descreve como "used for advertising". Isso briga
+    // com a frase da politica de privacidade que promete nao compartilhar dados com terceiros
+    // para fins comerciais. Nao existe botao no painel para desligar so isso — o que existe e
+    // esta chamada. Pela tabela da Microsoft: ad_Storage "denied" => "Clarity does not share any
+    // data with Microsoft Ads"; analytics_Storage "granted" => a ferramenta funciona inteira.
+    // E consentv2, nao o consent antigo, que a Microsoft marcou para descontinuar.
+    // A chamada vai na fila do stub, entao pode ser feita antes de o script terminar de baixar.
+    // DEPENDE DE UM PASSO NO PAINEL: Consent Mode precisa estar LIGADO nas configuracoes do
+    // projeto. Ele ja vem ligado para visitantes do Espaco Economico Europeu, Reino Unido e
+    // Suica, mas NAO para o Brasil. Com o Consent Mode desligado esta chamada nao faz efeito.
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+}
+
+// DEPOIS DO LOAD E EM TEMPO OCIOSO, nao no corpo do modulo. No corpo, a requisicao entrava na
+// mesma janela disputada do DOMContentLoaded, junto com feather, gsap e glass.js; aqui ela sai
+// do caminho critico. O preco e real e vale dizer: a sessao deixa de ser gravada nos primeiros
+// segundos e quem sai antes do load nao gera sessao, o que enviesa a amostra.
+// O try/catch e a mesma politica do trackEvent — analytics nunca derruba a pagina. Sem ele, uma
+// excecao aqui abortaria o resto do main.js (menu, quiz, FAB do WhatsApp, tamanho de letra) nas
+// 18 paginas, porque esta e a unica instrucao de topo do arquivo.
+addEventListener('load', function () {
+    var subirClarity = function () {
+        try {
+            clarityCarregar(CLARITY_ID);
+        } catch (e) { /* analytics nunca derruba a pagina */ }
+    };
+    if (window.requestIdleCallback) requestIdleCallback(subirClarity, { timeout: 3000 });
+    else setTimeout(subirClarity, 1200);
+});
 
 // Contato por WhatsApp ou telefone. Ficam de fora o "Enviar no WhatsApp" do blog (wa.me sem
 // número, é compartilhamento) e telefones que não são do consultório, como o CVV (tel:188).
