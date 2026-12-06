@@ -91,10 +91,15 @@
         imagesizes="(min-width:1024px) 30vw, (min-width:640px) 384px, calc(100vw - 3rem)" fetchpriority="high">
 
     <!-- Structured Data: Physician + MedicalClinic -->
+    <!-- O no e Person E Physician de proposito. worksFor (no fim do bloco) so existe em
+         Person, e o employee da clinica so aceita Person no range; Physician sozinho e
+         subclasse de MedicalOrganization, nunca de Person. Com um tipo so, as duas pontas
+         da ligacao entre a medica e a clinica ficam fora de dominio. Nao "simplificar".
+         medicalSpecialty e availableService continuam validos pelo Physician. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Physician",
+      "@type": ["Person", "Physician"],
       "@id": "https://drakerlyhelena.com.br/#physician",
       "name": "Dra. Kerly Helena",
       "alternateName": ["Kerly Helena", "Dra. Kerly", "Dra. Helena"],
@@ -152,7 +157,7 @@
       "areaServed": { "@type": "City", "name": "São Luís" },
       "medicalSpecialty": "Gynecologic",
       "description": "Atendimento particular e Convênio APCEF (APCEF Mais Saúde, rede credenciada da APCEF/MA), exclusivamente com hora marcada. Agendamento via WhatsApp.",
-      "physician": { "@id": "https://drakerlyhelena.com.br/#physician" }
+      "employee": { "@id": "https://drakerlyhelena.com.br/#physician" }
     }
     </script>
 
